@@ -87,6 +87,7 @@ jobs:
           CHATKHU_MODEL: ${{ vars.CHATKHU_MODEL }}
           CURRENT_SHA: ${{ github.sha }}
           PREVIOUS_SHA: ${{ github.event.before }}
+          HEALTH_FAIL: ${{ vars.HEALTH_FAIL }}
         run: |
           set +e
 
@@ -98,6 +99,7 @@ jobs:
               -e FACTCHAT_API_KEY \
               -e CHATKHU_ENDPOINT \
               -e CHATKHU_MODEL \
+              -e SPENDLY_HEALTH_FAIL="$2" \
               "$1"
           }
 
@@ -114,8 +116,9 @@ jobs:
           CURRENT_IMAGE="$IMAGE:$CURRENT_SHA"
           PREVIOUS_IMAGE="$IMAGE:$PREVIOUS_SHA"
 
+          echo "Starting current version..."
           docker pull "$CURRENT_IMAGE"
-          run_container "$CURRENT_IMAGE"
+          run_container "$CURRENT_IMAGE" "${HEALTH_FAIL:-false}"
 
           if check_health; then
             echo "Current image is healthy."
@@ -131,7 +134,7 @@ jobs:
           fi
 
           if docker pull "$PREVIOUS_IMAGE"; then
-            run_container "$PREVIOUS_IMAGE"
+            run_container "$PREVIOUS_IMAGE" "false"
 
             if check_health; then
               echo "Rollback succeeded."

@@ -56,6 +56,12 @@ def snapshot():
 
 @app.get("/health")
 def health():
+    if os.getenv("SPENDLY_HEALTH_FAIL") == "true":
+        raise HTTPException(
+            status_code=503,
+            detail="Health check failed"
+        )
+
     return {"status": "ok"}
 
 @app.get('/')
