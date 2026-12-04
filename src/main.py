@@ -32,10 +32,14 @@ def demo_extract(text):
     for line in text.splitlines():
         if not line.strip():
             continue
-        match = re.fullmatch(r'(.+?)\s+([0-9][0-9,만천]*원?)', line.strip())
+        match = re.fullmatch(
+            r'(.+?)\s+([0-9][0-9,]*(?:만\s*[0-9,]*)?(?:천\s*[0-9,]*)?원?)',
+            line.strip(),
+        )
         if not match:
             raise ValueError('데모에서는 한 줄에 항목과 금액을 입력해 주세요. 예: 버거킹 6800원')
         item, amount = match.groups()
+        amount = re.sub(r'\s+', '', amount)
         item = item.removesuffix(' 결제').strip()
         category = next((value for keyword, value in [('버거킹', '식비'), ('이마트', '생활비'), ('병원', '의료'), ('스카', '교육')] if keyword in item), '생활비')
         records.append({'item': item, 'amount': amount, 'category': category})
