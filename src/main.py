@@ -54,6 +54,9 @@ def snapshot():
     rows = read_expenses(CSV_PATH)
     return {'expenses': rows, 'total': total(rows), 'mode': os.getenv('SPENDLY_MODE', 'demo')}
 
+@app.get("/health")
+def health():
+    return {"status": "ok"}
 
 @app.get('/')
 def index():
