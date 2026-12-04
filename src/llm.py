@@ -36,3 +36,34 @@ class LLMClient:
             raise ValueError("LLM 응답 내용이 비어 있거나 문자열이 아닙니다.")
 
         return content
+
+def demo_extract(text):
+    import json
+    import re
+
+    categories = {
+        "버거킹": "식비",
+        "이마트": "생활비",
+        "병원": "의료",
+        "스카": "교육",
+    }
+    records = []
+
+    for line in text.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+
+        match = re.fullmatch(r"(.+?)\s+([0-9][0-9,만천]*원?)", line)
+        if not match:
+            raise ValueError("한 줄에 항목과 금액을 적어주세요. 예: 버거킹 6800원")
+
+        item, amount = match.groups()
+        item = item.removesuffix(" 결제").strip()
+        category = next(
+            (value for keyword, value in categories.items() if keyword in item),
+            "생활비",
+        )
+        records.append({"item": item, "amount": amount, "category": category})
+
+    return json.dumps(records, ensure_ascii=False)

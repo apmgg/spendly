@@ -10,6 +10,7 @@ def save_expenses(path, expenses):
         return
 
     path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)  
     needs_header = not path.exists() or path.stat().st_size == 0
 
     with path.open("a", encoding="utf-8", newline="") as stream:

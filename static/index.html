@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spendly — 지출 기록</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header><span class="eyebrow">개인 지출 기록</span><span id="mode" class="mode" hidden></span>
+      <h1>Spendly</h1><p>오늘 쓴 돈을 적어두세요.</p>
+    </header>
+    <section aria-labelledby="input-title">
+      <h2 id="input-title">지출 입력</h2>
+      <form id="form">
+        <label for="expenses">한 줄에 한 건씩, 항목과 금액을 적어주세요.</label>
+        <textarea id="expenses" rows="4" maxlength="3000" required placeholder="버거킹 6800원&#10;이마트 3만4천원"></textarea>
+        <div class="actions"><button id="example" type="button" class="secondary">예시 채우기</button><button id="submit" type="submit">기록하기</button></div>
+      </form>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+    <section aria-labelledby="list-title">
+      <div class="section-head"><h2 id="list-title">지출 내역</h2><div class="summary"><span>누적 합계</span><strong id="total">—</strong></div></div>
+      <p id="empty" class="empty">지출 내역을 불러오는 중입니다.</p>
+      <table id="table" hidden><thead><tr><th scope="col">항목</th><th scope="col">카테고리</th><th scope="col">금액</th></tr></thead><tbody id="rows"></tbody></table>
+    </section>
+  </main>
+</body>
+</html>

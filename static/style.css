@@ -1,0 +1,19 @@
+:root{font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif;color:#202821;background:#f8faf7;--muted:#505d53;--line:#dce4db;--green:#244d38}
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0} main{width:min(100% - 40px,720px);margin:clamp(40px,9vw,96px) auto}
+header{position:relative;margin-bottom:40px} .eyebrow,.mode{font-size:.8rem;color:var(--green);font-weight:650}
+.mode{float:right;background:#eaf2e9;padding:.28rem .55rem;border-radius:4px}
+h1{font-size:clamp(3.6rem,11vw,6rem);line-height:1.04;letter-spacing:-.07em;font-weight:300;margin:9px 0 12px}
+header p,label,.empty,.summary span{color:var(--muted)} header p{margin:0}
+section{background:#fff;border:1px solid var(--line);padding:clamp(18px,4vw,32px);border-radius:8px;margin-bottom:16px}
+h2{font-size:1.2rem;margin:0 0 12px} label{display:block;font-size:.92rem;margin-bottom:10px}
+textarea{display:block;width:100%;resize:vertical;min-height:106px;padding:13px;border:1px solid #aebdb0;border-radius:5px;font:inherit;line-height:1.55;color:inherit;background:#fbfcfa}
+.actions{display:flex;justify-content:space-between;gap:12px;margin-top:12px}
+button{font:inherit;font-weight:650;border:1px solid var(--green);background:var(--green);color:white;padding:.62rem .85rem;border-radius:5px;cursor:pointer}
+button.secondary{color:var(--green);background:white;border-color:#aebdb0} button:disabled{opacity:.65;cursor:wait}
+:focus-visible{outline:3px solid #4a8666;outline-offset:3px}
+#status{margin:10px 0 0;font-size:.9rem;color:var(--green)} #status:empty{display:none} #status.error{color:#9b2b2b}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px} .summary{text-align:right}
+.summary span{display:block;font-size:.78rem} .summary strong{display:block;font-weight:400;font-size:clamp(1.5rem,6vw,2.25rem);font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:.92rem;table-layout:fixed}
+th,td{text-align:left;border-bottom:1px solid var(--line);padding:.7rem .25rem;overflow-wrap:anywhere} th{font-size:.8rem;color:var(--muted)} th:last-child,td:last-child{text-align:right;font-variant-numeric:tabular-nums} tbody tr:last-child td{border-bottom:0}
