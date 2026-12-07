@@ -87,20 +87,43 @@ def create_expenses(payload: ExpenseInput):
     if os.getenv('SPENDLY_MODE', 'demo') == 'chatkhu':
         endpoint = os.getenv('CHATKHU_ENDPOINT')
         model = os.getenv('CHATKHU_MODEL')
-        if not all((endpoint, model, os.getenv('FACTCHAT_API_KEY'))):
-            raise HTTPException(503, 'ChatKHU 연결 설정을 확인해 주세요.')
-        import httpx
 
         try:
-            raw = LLMClient(post=httpx.post, endpoint=endpoint, model=model).extract(payload.text)
+            if not all((endpoint, model, os.getenv('FACTCHAT_API_KEY'))):
+                raise RuntimeError('ChatKHU configuration missing')
+
+            import httpx
+
+            raw = LLMClient(
+                post=httpx.post,
+                endpoint=endpoint,
+                model=model
+            ).extract(payload.text)
+
             records = parse_llm_response(raw)
-        except (httpx.HTTPError, RuntimeError, ValueError, TypeError, KeyError, IndexError):
-            raise HTTPException(502, 'ChatKHU 응답을 처리하지 못했습니다.') from None
+
+        except (httpx.HTTPError, RuntimeError, ValueError,
+                TypeError, KeyError, IndexError):
+
+            # LLM 실패 시 Demo Fallback
+            try:
+                records = parse_llm_response(
+                    demo_extract(payload.text)
+                )
+            except (ValueError, TypeError, KeyError, IndexError):
+                raise HTTPException(
+                    422,
+                    'LLM 처리 실패 및 Demo Fallback 실패'
+                ) from None
+
     else:
         try:
-            records = parse_llm_response(demo_extract(payload.text))
+            records = parse_llm_response(
+                demo_extract(payload.text)
+            )
         except ValueError as exc:
             raise HTTPException(422, str(exc)) from None
+        
 
     if not records or any(validate_record(row) is not None for row in records):
         raise HTTPException(422, '검증에 실패했습니다. 이번 입력은 저장되지 않았습니다.')
